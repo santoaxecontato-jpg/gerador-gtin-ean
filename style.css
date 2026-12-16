@@ -1,0 +1,378 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:      #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-bg:   #eff6ff;
+  --blue-hdr:  #1e40af;
+
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  --green-bg:  #f0fdf4;
+  --green-bdr: #bbf7d0;
+  --green-txt: #166534;
+
+  --amber-bg:  #fffbeb;
+  --amber-bdr: #fde68a;
+  --amber-txt: #92400e;
+
+  --red-bg:    #fef2f2;
+  --red-bdr:   #fecaca;
+  --red-txt:   #991b1b;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--slate-100);
+  color: var(--slate-800);
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 28px 16px 56px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Header ──────────────────────────── */
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  font-size: 0.8rem;
+  color: var(--slate-500);
+}
+
+/* ── Layout duas colunas ─────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+/* ── Painel genérico ─────────────────── */
+.panel {
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── Cabeçalho de seção ──────────────── */
+.section-hdr {
+  background: var(--blue-hdr);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 7px 12px;
+}
+
+.section-hdr.gray {
+  background: var(--slate-600);
+}
+
+.section-body {
+  padding: 14px 12px;
+}
+
+/* ── Linha de campo (label + input) ──── */
+.field-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.field-row:last-child { margin-bottom: 0; }
+
+.field-row label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--slate-600);
+  line-height: 1.3;
+}
+
+.field-row input[type="text"],
+.field-row input[type="number"] {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--slate-300);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'Courier New', Consolas, monospace;
+  color: var(--slate-800);
+  background: var(--slate-50);
+  transition: border-color 0.12s, box-shadow 0.12s;
+  -moz-appearance: textfield;
+}
+
+.field-row input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+
+.field-row input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.field-hint {
+  grid-column: 2;
+  font-size: 10.5px;
+  color: var(--slate-400);
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+
+/* ── Formato (radio cards compactos) ─── */
+.format-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.format-row label { font-size: 12px; font-weight: 500; color: var(--slate-600); margin-bottom: 0; }
+
+.radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.radio-opt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--slate-700);
+  cursor: pointer;
+  padding: 5px 10px;
+  border: 1px solid var(--slate-200);
+  border-radius: 4px;
+  background: var(--slate-50);
+  transition: border-color 0.12s, background 0.12s;
+  user-select: none;
+}
+
+.radio-opt input[type="radio"] { accent-color: var(--blue); width: 13px; height: 13px; }
+.radio-opt:has(input:checked) { border-color: var(--blue); background: var(--blue-bg); color: var(--blue-dark); }
+
+/* ── Divider ─────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: var(--slate-200);
+  margin: 0;
+}
+
+/* ── Erro ────────────────────────────── */
+.error-box {
+  display: none;
+  align-items: flex-start;
+  gap: 7px;
+  background: var(--red-bg);
+  border: 1px solid var(--red-bdr);
+  color: var(--red-txt);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.error-box.visible { display: flex; }
+
+/* ── Botões ──────────────────────────── */
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, opacity 0.1s;
+  white-space: nowrap;
+}
+
+.btn:active { opacity: 0.82; }
+
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+
+.btn-ghost {
+  background: var(--slate-100);
+  color: var(--slate-600);
+  border: 1px solid var(--slate-300);
+}
+.btn-ghost:hover { background: var(--slate-200); }
+
+/* ── Seção explicativa ───────────────── */
+.explain-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  text-align: left;
+}
+
+.explain-toggle:hover { background: var(--blue-bg); }
+
+.explain-arrow { font-size: 10px; transition: transform 0.2s; }
+.explain-toggle.open .explain-arrow { transform: rotate(180deg); }
+
+.explain-content {
+  display: none;
+  padding: 0 12px 14px;
+  border-top: 1px solid var(--slate-200);
+}
+.explain-content.visible { display: block; padding-top: 12px; }
+
+.explain-content p {
+  font-size: 12px;
+  color: var(--slate-600);
+  margin-bottom: 9px;
+  line-height: 1.6;
+}
+
+.code-block {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-left: 3px solid #93c5fd;
+  border-radius: 0 4px 4px 0;
+  padding: 9px 11px;
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 11px;
+  color: var(--slate-700);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  margin-bottom: 9px;
+}
+
+.notice {
+  display: flex;
+  gap: 8px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-bdr);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 11px;
+  color: var(--amber-txt);
+  line-height: 1.55;
+}
+
+/* ── Painel de resultado (coluna direita) */
+.result-panel { display: flex; flex-direction: column; gap: 14px; }
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--green-bg);
+  border: 1px solid var(--green-bdr);
+  color: var(--green-txt);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+}
+
+.result-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: var(--slate-600);
+}
+
+.result-header-row span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #fff;
+}
+
+textarea#output {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  padding: 12px;
+  border: none;
+  border-top: 1px solid var(--slate-200);
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 12px;
+  color: var(--slate-700);
+  background: var(--slate-50);
+  resize: vertical;
+  line-height: 1.8;
+}
+
+textarea#output:focus { outline: none; background: #fff; }
+
+.result-actions {
+  padding: 10px 12px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Rodapé ──────────────────────────── */
+.footer {
+  margin-top: 16px;
+  display: flex;
+  gap: 9px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
+  padding: 11px 14px;
+  font-size: 11px;
+  color: var(--slate-500);
+  line-height: 1.6;
+}
+
+.footer-icon { color: var(--slate-400); flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+/* ── Responsivo ──────────────────────── */
+@media (max-width: 620px) {
+  .layout { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .field-row label { margin-bottom: 3px; }
+  .field-hint { grid-column: 1; }
+}
